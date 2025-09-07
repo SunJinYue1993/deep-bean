@@ -2,7 +2,6 @@ package str
 
 import (
 	"fmt"
-	"sort"
 	"testing"
 )
 
@@ -22,17 +21,34 @@ import (
 输出：2.50000
 解释：合并数组 = [1,2,3,4] ，中位数 (2 + 3) / 2 = 2.5
 */
+// 归并排序
 func findMedianSortedArrays(nums1 []int, nums2 []int) float64 {
-	ints := make([]int, len(nums1)+len(nums2))
-	copy(ints, nums1)
-	copy(ints[len(nums1):], nums2)
-	sort.Ints(ints)
-	if len(ints)%2 == 0 {
+	i, j := 0, 0
+	n, m := len(nums1), len(nums2)
+	res := make([]int, 0, n+m)
+
+	for i < n && j < m {
+		if nums1[i] <= nums2[j] { // 用 <= 保持稳定性
+			res = append(res, nums1[i])
+			i++
+		} else {
+			res = append(res, nums2[j])
+			j++
+		}
+	}
+	// 把剩余段接上
+	if i < n {
+		res = append(res, nums1[i:]...)
+	}
+	if j < m {
+		res = append(res, nums2[j:]...)
+	}
+	if len(res)%2 == 0 {
 		// 偶数：int / int 等于 int
-		return float64(ints[len(ints)/2-1]+ints[len(ints)/2]) / 2
+		return float64(res[len(res)/2-1]+res[len(res)/2]) / 2
 	} else {
 		// 奇数
-		return float64(ints[len(ints)/2])
+		return float64(res[len(res)/2])
 	}
 }
 
