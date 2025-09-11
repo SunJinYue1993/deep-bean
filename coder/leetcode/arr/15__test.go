@@ -24,7 +24,7 @@ func threeSum(nums []int) [][]int {
 	res := make([][]int, 0)
 
 	for i := 0; i < n-2; i++ {
-		if i > 0 && nums[i] == nums[i-1] {
+		if i > 0 && nums[i] == nums[i-1] { // 重复元素跳过
 			continue
 		}
 		if nums[i] > 0 {
